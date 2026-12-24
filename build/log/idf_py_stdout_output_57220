@@ -1,0 +1,75 @@
+Command: ninja flash
+[1/5] C:\Windows\system32\cmd.exe /C "cd /D C:\Users\admin\workspace\weather_station_wifi\build\esp-idf\esptool_py && C:\Users\admin\.espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:/Espressif/frameworks/esp-idf-v5.5.1/components/partition_table/check_sizes.py --offset 0x8000 partition --type app C:/Users/admin/workspace/weather_station_wifi/build/partition_table/partition-table.bin C:/Users/admin/workspace/weather_station_wifi/build/weather_station_wifi.bin"
+weather_station_wifi.bin binary size 0xcfa90 bytes. Smallest app partition is 0x100000 bytes. 0x30570 bytes (19%) free.
+[2/5] Performing build step for 'bootloader'
+[1/1] C:\Windows\system32\cmd.exe /C "cd /D C:\Users\admin\workspace\weather_station_wifi\build\bootloader\esp-idf\esptool_py && C:\Users\admin\.espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe C:/Espressif/frameworks/esp-idf-v5.5.1/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 C:/Users/admin/workspace/weather_station_wifi/build/bootloader/bootloader.bin"
+Bootloader binary size 0x6680 bytes. 0x980 bytes (8%) free.
+[3/5] No install step for 'bootloader'
+[4/5] Completed 'bootloader'
+[4/5] C:\Windows\system32\cmd.exe /C "cd /D C:\Espressif\frameworks\esp-idf-v5.5.1\components\esptool_py && C:\Users\admin\.espressif\tools\cmake\3.30.2\bin\cmake.exe -D IDF_PATH=C:/Espressif/frameworks/esp-idf-v5.5.1 -D SERIAL_TOOL=C:/Users/admin/.espressif/python_env/idf5.5_py3.11_env/Scripts/python.exe;;C:/Espressif/frameworks/esp-idf-v5.5.1/components/esptool_py/esptool/esptool.py;--chip;esp32 -D SERIAL_TOOL_ARGS=--before=default_reset;--after=hard_reset;write_flash;@flash_args -D WORKING_DIRECTORY=C:/Users/admin/workspace/weather_station_wifi/build -P C:/Espressif/frameworks/esp-idf-v5.5.1/components/esptool_py/run_serial_tool.cmake"
+esptool.py --chip esp32 -p COM7 -b 460800 --before=default_reset --after=hard_reset write_flash --flash_mode dio --flash_freq 40m --flash_size 2MB 0x1000 bootloader/bootloader.bin 0x10000 weather_station_wifi.bin 0x8000 partition_table/partition-table.bin
+esptool.py v4.10.0
+Serial port COM7
+Connecting.........
+Chip is ESP32-D0WD-V3 (revision v3.1)
+Features: WiFi, BT, Dual Core, 240MHz, VRef calibration in efuse, Coding Scheme None
+Crystal is 40MHz
+MAC: a0:a3:b3:fd:af:9c
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00001000 to 0x00007fff...
+Flash will be erased from 0x00010000 to 0x000dffff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+SHA digest in image updated
+Compressed 26240 bytes to 16485...
+Writing at 0x00001000... (50 %)
+Writing at 0x000075fd... (100 %)
+Wrote 26240 bytes (16485 compressed) at 0x00001000 in 0.7 seconds (effective 303.5 kbit/s)...
+Hash of data verified.
+Compressed 850576 bytes to 528079...
+Writing at 0x00010000... (3 %)
+Writing at 0x0001cc47... (6 %)
+Writing at 0x0002707d... (9 %)
+Writing at 0x00030832... (12 %)
+Writing at 0x00036163... (15 %)
+Writing at 0x0003c1a1... (18 %)
+Writing at 0x00041f9d... (21 %)
+Writing at 0x00047e45... (24 %)
+Writing at 0x0004dbf1... (27 %)
+Writing at 0x00053fdb... (30 %)
+Writing at 0x00059601... (33 %)
+Writing at 0x0005e91b... (36 %)
+Writing at 0x00064609... (39 %)
+Writing at 0x0006a140... (42 %)
+Writing at 0x0006f9a3... (45 %)
+Writing at 0x00075247... (48 %)
+Writing at 0x0007b296... (51 %)
+Writing at 0x00080c6f... (54 %)
+Writing at 0x000866ab... (57 %)
+Writing at 0x0008c2bd... (60 %)
+Writing at 0x00091f0b... (63 %)
+Writing at 0x00097801... (66 %)
+Writing at 0x0009d5e5... (69 %)
+Writing at 0x000a3908... (72 %)
+Writing at 0x000a916b... (75 %)
+Writing at 0x000af70c... (78 %)
+Writing at 0x000b9404... (81 %)
+Writing at 0x000bf402... (84 %)
+Writing at 0x000c76b9... (87 %)
+Writing at 0x000cd11f... (90 %)
+Writing at 0x000d2e6a... (93 %)
+Writing at 0x000d8ba7... (96 %)
+Writing at 0x000de04a... (100 %)
+Wrote 850576 bytes (528079 compressed) at 0x00010000 in 13.1 seconds (effective 520.6 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 103...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (103 compressed) at 0x00008000 in 0.0 seconds (effective 646.2 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
